@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Nyashori",
+  "version": "1.8",
+  "description": "Локальный трекер просмотра аниме: сам отмечает серии, ведёт статистику, ничего не отправляет на сервер.",
+  "permissions": ["storage", "alarms", "tabs", "identity", "unlimitedStorage"],
+  "host_permissions": [
+    "https://shikimori.io/*",
+    "https://shikimori.one/*",
+    "https://graphql.anilist.co/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Nyashori",
+    "default_icon": { "16": "icon16.png", "32": "icon32.png" }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "options_ui": { "page": "hub.html", "open_in_tab": true },
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["content.js"],
+    "all_frames": true
+  }]
+}
